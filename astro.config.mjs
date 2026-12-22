@@ -7,5 +7,5 @@ import solidJs from "@astrojs/solid-js"
 // https://astro.build/config
 export default defineConfig({
   site: "https://codewithalbert.netlify.app",
-  integrations: [mdx(), sitemap(), solidJs(), tailwind({ applyBaseStyles: false })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/legal/") }), solidJs(), tailwind({ applyBaseStyles: false })],
 })

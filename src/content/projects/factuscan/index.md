@@ -1,6 +1,6 @@
 ---
 title: "FactuScan"
-summary: "Invoice scanning for a real client: photo in, structured spreadsheet out — built with Claude Vision, shipped in weeks not months."
+summary: "Invoice scanning for a real client: photo in, structured spreadsheet out — built with Gemini, shipped in weeks not months."
 date: "2026-09-21"
 draft: false
 caseStudy: true
@@ -8,8 +8,8 @@ status: "live"
 iconImage: "/img/icon-512.png"
 tags:
 - React
-- Claude Vision
-- SheetJS
+- Gemini
+- ExcelJS
 - Supabase
 - FastAPI
 ---
@@ -27,11 +27,11 @@ A real client was manually re-typing supplier invoices into spreadsheets every w
 
 ## Decisions
 
-The core bet was using **Claude Vision** to read the invoice image directly rather than building or tuning a traditional OCR pipeline — multimodal extraction handled layout variance far better than template-based OCR would have, with much less engineering effort up front.
+The core bet was using a vision model, **Gemini 2.5 Flash**, to read the invoice image directly rather than building or tuning a traditional OCR pipeline — multimodal extraction handled layout variance far better than template-based OCR would have, with much less engineering effort up front.
 
-The frontend is a **React** app: upload or photograph an invoice, see the extracted fields, correct anything before committing. **SheetJS** turns confirmed extractions into the client's existing spreadsheet format so the output slots directly into their current workflow.
+The frontend is a **React** app: upload or photograph an invoice, see the extracted fields, correct anything before committing. **ExcelJS** turns confirmed extractions into the client's existing spreadsheet format so the output slots directly into their current workflow.
 
-The backend started on **Supabase** (Postgres + auth + storage) to move fast during the first working version. As the extraction logic grew — more validation, more control over how the Claude Vision calls were orchestrated and retried — the project moved to a dedicated **FastAPI** service for that layer, keeping Supabase for storage/auth where it was already doing its job well. That split let the extraction pipeline evolve independently from the parts of the stack that didn't need to change.
+The backend started on **Supabase** (Postgres + auth + storage) to move fast during the first working version. As the extraction logic grew — more validation, more control over how the Gemini calls were orchestrated and retried — the project moved to a dedicated **FastAPI** service for that layer, which also took over auth, and Supabase stayed as the Postgres database. That split let the extraction pipeline evolve independently from the parts of the stack that didn't need to change.
 
 ## How I built it
 
@@ -43,4 +43,4 @@ FactuScan is in active use, replacing manual re-typing of supplier invoices with
 
 ## What I'd do differently
 
-I'd introduce the FastAPI extraction service earlier instead of starting fully inside Supabase — the migration was manageable, but the orchestration and validation needs were predictable in hindsight, and starting with a clearer separation between storage/auth and the extraction pipeline would have avoided a mid-project restructure.
+I'd introduce the FastAPI extraction service earlier instead of starting fully inside Supabase — the migration was manageable, but the orchestration and validation needs were predictable in hindsight, and starting with a clearer separation between the database and the extraction pipeline would have avoided a mid-project restructure.
