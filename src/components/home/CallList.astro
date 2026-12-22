@@ -45,12 +45,12 @@ const sheet =
 
 <style>
   section { background: var(--pink); }
-  .split { --cols: auto minmax(0, 1fr); --gap: 40px 72px; }
-  .binding { width: min(760px, 87.8cqw); height: 22px; background: var(--ink); }
+  /* Every size in the pad hangs from --u, so it scales as one piece:
+     about half the page beside the text, full width once they stack. */
+  .split { --u: min(1px, 0.0697cqw); --cols: auto minmax(0, 1fr); --gap: 40px clamp(40px, 5cqw, 72px); }
+  .binding { width: calc(var(--u) * 760); height: 22px; background: var(--ink); }
 
-  /* Every size in the pad hangs from --u, so it scales as one piece. */
   .pad {
-    --u: min(1px, 0.1155cqw);
     --strip: calc(var(--u) * 40);
     position: relative;
     width: calc(var(--u) * 760);
@@ -98,6 +98,10 @@ const sheet =
   h2 { font-size: clamp(38px, 4.4cqw, 64px); margin-bottom: 22px; }
   p { margin-bottom: 16px; }
   .story a { display: inline-block; margin-top: 6px; }
+
+  @container (max-width: 1000px) {
+    .split { --u: min(1px, 0.1155cqw); }
+  }
 </style>
 
 <script>

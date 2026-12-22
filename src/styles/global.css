@@ -56,6 +56,11 @@ main {
 
 article {
   @apply prose prose-lg max-w-full pb-12;
+  overflow-wrap: break-word;
+}
+
+article :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 .page-heading {
