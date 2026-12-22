@@ -6,6 +6,6 @@ import solidJs from "@astrojs/solid-js"
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://astro-sphere-demo.vercel.app",
-  integrations: [mdx(), sitemap(), solidJs(), tailwind({ applyBaseStyles: false })],
+  site: "https://codewithalbert.netlify.app",
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/legal/") }), solidJs(), tailwind({ applyBaseStyles: false })],
 })

@@ -1,0 +1,31 @@
+---
+import SiteNav from "@components/SiteNav.astro"
+import Clothesline from "./Clothesline.astro"
+import { FEATURED } from "../../data/home"
+---
+
+<header>
+  <div class="wrap">
+    <SiteNav />
+    <h1 class="display">I find the work people still do by hand, then build the tool that takes it over.</h1>
+    <div class="intro">
+      <p>I'm a full-stack software engineer in Alicante. I work with AI agents, TypeScript, Python, .NET and Go.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Write to me</a>
+        <a class="btn btn-outline" href="#work">See the work</a>
+      </div>
+    </div>
+  </div>
+  <div class="hung">
+    <Clothesline projects={FEATURED} rope="M0 10Q380 78 760 52T1440 16" peg="var(--pink)" />
+  </div>
+</header>
+
+<style>
+  header { background: var(--canary); padding-top: 26px; }
+  h1 { margin-top: clamp(44px, 4.6cqw, 66px); font-size: clamp(50px, 6.65cqw, 96px); line-height: 0.94; }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 64px; margin-top: 30px; }
+  p { flex: 1 1 320px; max-width: 32em; font-size: 24px; line-height: 1.35; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hung { margin-top: clamp(36px, 3.4cqw, 48px); }
+</style>

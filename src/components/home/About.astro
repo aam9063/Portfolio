@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets"
+import photo from "@assets/home/albert.webp"
+import { CV_URL } from "@consts"
+---
+
+<section id="about" class="wrap split section">
+  <Image src={photo} alt="Albert Alarcón on a terrace over the water at sunset, in sunglasses and a black T-shirt" widths={[400, 800]} sizes="(max-width: 1000px) 60vw, 400px" />
+  <div>
+    <h2 class="sr-only">About</h2>
+    <p class="lede">
+      I'm Albert. I came to software from a hospital courier company, so I know the job from the side that
+      fills in the form. I retrained in web development and now build software full time.
+    </p>
+    <p class="more">
+      I also race the 800 metres. That's where <a class="link" href="https://www.trainingtrack.es/">Training Track</a>
+      comes from, a planner for athletics coaches that I'm testing with my club.
+    </p>
+    <a class="btn btn-outline" href={CV_URL}>Read my CV</a>
+  </div>
+</section>
+
+<style>
+  section { --cols: minmax(0, 4fr) minmax(0, 8fr); --gap: 40px 80px; align-items: end; }
+  img { width: 100%; max-width: min(400px, 60cqw); aspect-ratio: 4 / 5; object-fit: cover; }
+  .more { max-width: 34em; margin-block: 24px 28px; }
+</style>

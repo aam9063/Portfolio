@@ -1,0 +1,36 @@
+---
+import { DECISIONS } from "../../data/home"
+---
+
+<section class="wrap section">
+  <h2 class="display">A model reads, code decides, a person signs off.</h2>
+  <div class="scroller" tabindex="0" role="region" aria-label="Who does what in each project">
+    <table>
+      <thead>
+        <tr><th scope="col">Project</th><th scope="col">The model reads</th><th scope="col">Code decides</th><th scope="col">A person</th></tr>
+      </thead>
+      <tbody>
+        {DECISIONS.map((row) => (
+          <tr><th scope="row">{row.project}</th><td>{row.reads}</td><td>{row.decides}</td><td>{row.person}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    I build the same way. Several agents plan, write and test in parallel, a different model reviews them,
+    and I decide what ships. The setup is open: <a class="link" href="https://github.com/aam9063/factory-kit">factory-kit</a>.
+  </p>
+</section>
+
+<style>
+  h2 { max-width: 17em; margin-bottom: 48px; font-size: clamp(38px, 4.6cqw, 66px); }
+  .scroller { overflow-x: auto; }
+  table { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: collapse; font-size: 19px; line-height: 1.35; }
+  th, td { padding: 18px 24px 16px 0; text-align: left; vertical-align: top; border-top: 1.5px solid var(--ink); }
+  thead th { padding-top: 0; border-top: 0; font-weight: 500; }
+  thead th:nth-child(1) { width: 19%; }
+  thead th:nth-child(2) { width: 25%; }
+  thead th:nth-child(3) { width: 30%; }
+  tbody th { font-size: 24px; font-weight: 750; line-height: 1.1; }
+  p { max-width: 38em; margin-top: 44px; font-size: 24px; line-height: 1.35; }
+</style>

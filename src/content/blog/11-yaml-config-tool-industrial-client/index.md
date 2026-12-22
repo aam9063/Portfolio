@@ -2,8 +2,8 @@
 title: "From a manual YAML chore to a shipped tool: a field note from an industrial client"
 summary: "Inside a mission-critical Angular/.NET platform, a recurring internal task was still done by hand-editing YAML. Here's the spike, the case I made to the client, and what actually made it to production."
 date: "2026-09-21"
-draft: false
-featured: true
+draft: true
+featured: false
 tags:
 - Field Notes
 - Angular

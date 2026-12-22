@@ -1,0 +1,22 @@
+---
+import Clothesline from "./Clothesline.astro"
+import { MORE_WORK } from "../../data/home"
+---
+
+<section>
+  <div class="wrap split">
+    <h2 class="display">The rest of this autumn, on the line.</h2>
+    <p>
+      The clothesline is <a class="link" href="https://github.com/aam9063/Pinza">Pinza</a>, my Windows app that
+      hangs up every screenshot you take. I rebuilt the idea from Tendedero, Alejandro Buján's app for macOS.
+    </p>
+  </div>
+  <Clothesline projects={MORE_WORK} rope="M0 14Q400 84 800 50T1440 14" peg="var(--canary)" />
+</section>
+
+<style>
+  section { background: var(--green); padding-block: clamp(64px, 6.7cqw, 96px) clamp(16px, 2.8cqw, 40px); }
+  .split { --cols: minmax(0, 7fr) minmax(0, 5fr); --gap: 24px 80px; align-items: end; margin-bottom: 40px; }
+  h2 { font-size: clamp(40px, 5.6cqw, 80px); }
+  p { max-width: 31em; }
+</style>

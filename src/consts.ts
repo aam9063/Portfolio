@@ -2,8 +2,8 @@ import type { Site, Page, Links, Socials } from "@types"
 
 // Global
 export const SITE: Site = {
-  TITLE: "Albert | Software Developer",
-  DESCRIPTION: "Welcome to my portfolio and blog, a portfolio and blog for software developers.",
+  TITLE: "Albert Alarcón",
+  DESCRIPTION: "Full-stack software engineer in Alicante. I find the work people still do by hand, then build the tool that takes it over.",
   AUTHOR: "Albert Alarcón",
 }
 
@@ -33,29 +33,13 @@ export const SEARCH: Page = {
 
 // Links
 export const LINKS: Links = [
-  {
-    TEXT: "Case studies",
-    HREF: "/#case-studies",
-  },
-  {
-    TEXT: "How I work",
-    HREF: "/#how-i-work",
-  },
-  {
-    TEXT: "Blog",
-    HREF: "/blog",
-  },
-  {
-    TEXT: "CV",
-    HREF: "https://albertalarcon-cv-deck.netlify.app/",
-  },
+  { TEXT: "Work", HREF: "/#work" },
+  { TEXT: "Tools", HREF: "/#tools" },
+  { TEXT: "Writing", HREF: "/#writing" },
+  { TEXT: "About", HREF: "/#about" },
 ]
 
-// Contact call-to-action, rendered as a button (not a plain nav link)
-export const CONTACT_CTA: Links[number] = {
-  TEXT: "Contact",
-  HREF: "/#contact",
-}
+export const CV_URL = "https://albertalarcon-cv-deck.netlify.app/"
 
 // Socials
 export const SOCIALS: Socials = [
@@ -66,16 +50,16 @@ export const SOCIALS: Socials = [
     HREF: "mailto:albert9063@gmail.com",
   },
   { 
-    NAME: "Github",
-    ICON: "github",
-    TEXT: "aam9063",
-    HREF: "https://github.com/aam9063"
-  },
-  { 
     NAME: "LinkedIn",
     ICON: "linkedin",
     TEXT: "Albert Alarcón Martínez",
     HREF: "https://www.linkedin.com/in/albertalarcon-software-developer/",
+  },
+  { 
+    NAME: "GitHub",
+    ICON: "github",
+    TEXT: "aam9063",
+    HREF: "https://github.com/aam9063"
   },
   { 
     NAME: "X",

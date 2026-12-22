@@ -73,15 +73,15 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
       {/* Control Panel*/}
       <div class="col-span-3 sm:col-span-1">
-        <div class="sticky top-24 mt-7">
+        <div class="sticky top-8 mt-7">
           {/* Search Bar */}
           <SearchBar onSearchInput={onSearchInput} query={query} setQuery={setQuery} placeholderText={`Search ${entry_name}`} />
           {/* Tag Filters */}
-          <div class="relative flex flex-row justify-between w-full"><p class="text-sm font-semibold uppercase my-4 text-black dark:text-white">Tags</p>
+          <div class="relative flex flex-row justify-between w-full"><p class="font-semibold my-4 text-black">Tags</p>
             {filter().size > 0 && (
               <button
                 onClick={clearFilters}
-                class="absolute flex justify-center items-center h-full w-10 right-0 top-0 stroke-neutral-400 dark:stroke-neutral-500 hover:stroke-neutral-600 hover:dark:stroke-neutral-300"
+                class="absolute flex justify-center items-center h-full w-10 right-0 top-0 stroke-[#4a54aa] hover:stroke-black"
               >
                 <svg class="size-5">
                   <use href={`/ui.svg#x`} />
@@ -97,17 +97,17 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
                     class={cn(
                       "w-full px-2 py-1 rounded",
                       "flex gap-2 items-center",
-                      "bg-black/5 dark:bg-white/10",
-                      "hover:bg-black/10 hover:dark:bg-white/15",
+                      "bg-black/5",
+                      "hover:bg-black/10",
                       "transition-colors duration-300 ease-in-out",
-                      filter().has(tag) && "text-black dark:text-white"
+                      filter().has(tag) && "text-black"
                     )}
                   >
                     <svg
                       class={cn(
-                        "shrink-0 size-5 fill-black/50 dark:fill-white/50",
+                        "shrink-0 size-5 fill-black/50",
                         "transition-colors duration-300 ease-in-out",
-                        filter().has(tag) && "fill-black dark:fill-white"
+                        filter().has(tag) && "fill-black"
                       )}
                     >
                       <use
@@ -136,12 +136,12 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
         <div class="flex flex-col">
           {/* Info Bar */}
           <div class='flex justify-between flex-row mb-2'>
-            <div class="text-sm uppercase">
-              SHOWING {collection().length} OF {data.length} {entry_name}
+            <div class="text-base">
+              Showing {collection().length} of {data.length} {entry_name}
             </div>
-            <button onClick={toggleDescending} class='flex flex-row gap-1 stroke-neutral-400 dark:stroke-neutral-500 hover:stroke-neutral-600 hover:dark:stroke-neutral-300 text-neutral-400 dark:text-neutral-500 hover:text-neutral-600 hover:dark:text-neutral-300'>
-              <div class="text-sm uppercase">
-                {descending() ? "DESCENDING" : "ASCENDING"}
+            <button onClick={toggleDescending} class='flex flex-row gap-1 stroke-[#4a54aa] hover:stroke-black text-[#4a54aa] hover:text-black'>
+              <div class="text-base">
+                {descending() ? "Oldest first" : "Newest first"}
               </div>
               <svg
                 class="size-5 left-2 top-[0.45rem]"

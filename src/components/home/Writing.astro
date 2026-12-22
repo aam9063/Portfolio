@@ -1,0 +1,30 @@
+---
+import { FIELD_NOTES } from "../../data/home"
+---
+
+<section id="writing" class="on-ink">
+  <div class="wrap section">
+    <h2 class="display">Field notes, mistakes included</h2>
+    {FIELD_NOTES.map((note) => (
+      <a class="note" href={note.href}>
+        <span class="title display" lang={note.lang}>{note.title}</span>
+        <span class="meta">{note.note}</span>
+      </a>
+    ))}
+    <a class="link link-strong all" href="/blog">All posts</a>
+  </div>
+</section>
+
+<style>
+  section { background: var(--ink); color: #fff; }
+  h2 { margin-bottom: 40px; font-size: clamp(38px, 4.4cqw, 64px); }
+  .note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: baseline; padding: 26px 0 22px; border-top: 1.5px solid #6f7ce0; }
+  .note:hover { color: var(--canary); }
+  .title { font-size: clamp(28px, 3.1cqw, 44px); line-height: 1.02; }
+  .meta { font-size: 18px; color: #d5dbff; }
+  .all { display: inline-block; margin-top: 30px; }
+
+  @container (max-width: 1000px) {
+    .note { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

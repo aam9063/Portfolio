@@ -1,0 +1,29 @@
+---
+import { CONTRIBUTIONS } from "../../data/home"
+---
+
+<section class="wrap split section">
+  <div>
+    <h2 class="display">At work I built the tool that replaced hand-edited YAML.</h2>
+    <p>
+      It's one piece of a larger client platform. I studied how the job was done, made the case for changing
+      it and built the tool end to end. The client has since confirmed more like it.
+    </p>
+  </div>
+  <div>
+    <h3>In other people's repositories</h3>
+    <ul>
+      {CONTRIBUTIONS.map((c) => (
+        <li><a class="link link-strong" href={c.href}>{c.name}</a><br />{c.text}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { --gap: 56px 96px; --cols: repeat(2, minmax(0, 1fr)); }
+  h2 { font-size: clamp(38px, 4.4cqw, 64px); }
+  p { max-width: 32em; margin-top: 24px; }
+  h3 { margin-bottom: 20px; font-size: 26px; font-weight: 750; line-height: 1.1; }
+  ul { display: grid; gap: 20px; max-width: 34em; }
+</style>

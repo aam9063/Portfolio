@@ -5,74 +5,20 @@
 :root {
   --copy-btn-margin: 10px;
 
-  /* Light palette (default) */
-  --bg: 251 252 252;
-  --panel: 242 245 244;
+  /* Tints of the ink, used by the Tailwind classes of the inner pages */
+  --bg: 255 255 255;
+  --panel: 238 243 255;
   --card: 255 255 255;
-  --border: 226 232 230;
-  --text: 14 20 20;
-  --text-muted: 74 86 84;
-  --text-faint: 124 136 133;
-  --accent: 13 148 136;
-  --accent-strong: 15 118 110;
-  --accent-deep: 17 94 89;
-}
-
-html.dark {
-  /* Dark palette */
-  --bg: 10 14 14;
-  --panel: 13 19 19;
-  --card: 16 22 22;
-  --border: 27 34 34;
-  --text: 231 236 236;
-  --text-muted: 174 184 184;
-  --text-faint: 85 99 95;
-  --accent: 45 212 191;
-  --accent-strong: 20 184 166;
-  --accent-deep: 13 148 136;
+  --border: 169 211 255;
+  --text: 27 37 144;
+  --text-muted: 48 59 158;
+  --text-faint: 74 84 170;
+  --accent: 27 37 144;
+  --accent-strong: 58 73 214;
+  --accent-deep: 20 27 94;
 }
 
 @layer base {
-  @font-face {
-    font-family: "Poppins";
-    src: url("/fonts/poppins-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Poppins";
-    src: url("/fonts/poppins-500.woff2") format("woff2");
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Poppins";
-    src: url("/fonts/poppins-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Poppins";
-    src: url("/fonts/poppins-700.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Poppins";
-    src: url("/fonts/poppins-800.woff2") format("woff2");
-    font-weight: 800;
-    font-style: normal;
-    font-display: swap;
-  }
-
   @font-face {
     font-family: "JetBrains Mono";
     src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
@@ -93,15 +39,8 @@ html.dark {
 html {
   overflow-y: scroll;
   color-scheme: light;
-  background-color: rgb(var(--bg));
-  font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
-}
-
-html.dark {
-  color-scheme: dark;
-  background-color: rgb(var(--bg));
+  scroll-padding-top: 1rem;
 }
 
 html,
@@ -111,51 +50,33 @@ body {
   @apply text-muted;
 }
 
-body {
-  @apply relative flex flex-col;
-}
-
 main {
-  @apply flex flex-col flex-1 bg-bg;
-}
-
-header {
-  @apply border-b;
-  @apply transition-all duration-300 ease-in-out;
-}
-
-header:not(.scrolled) {
-  @apply bg-transparent border-transparent;
-}
-
-header.scrolled {
-  @apply bg-bg/75;
-  @apply border-border;
-  @apply backdrop-blur-sm saturate-200;
+  @apply flex flex-col flex-1;
 }
 
 article {
-  @apply prose dark:prose-invert max-w-full pb-12;
+  @apply prose prose-lg max-w-full pb-12;
+  overflow-wrap: break-word;
+}
+
+article :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 .page-heading {
-  @apply font-semibold text-text;
+  font-size: clamp(40px, 5.6cqw, 80px);
+  font-weight: 750;
+  font-stretch: 84%;
+  letter-spacing: -0.02em;
+  line-height: 0.97;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin-bottom: 0.25em;
+  @apply text-text;
 }
 
 .blend {
   @apply transition-all duration-300 ease-in-out;
-}
-
-/** styles for public /animation.js */
-.animate {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.animate.show {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 article img {

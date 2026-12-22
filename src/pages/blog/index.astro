@@ -20,8 +20,8 @@ const estimated_initial_size =
 
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <TopLayout>
-    <div class="animate">
-      <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
+    <div>
+      <h1 class="page-heading mt-2">
         {BLOG.TITLE}
       </h1>
       <div class="mt-1">
@@ -32,7 +32,7 @@ const estimated_initial_size =
   <BottomLayout>
     <div
       id="search-collection-wrapper"
-      class="animate"
+     
       style={{ minHeight: `${estimated_initial_size}px` }}
     >
       <SearchCollection

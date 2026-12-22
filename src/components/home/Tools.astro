@@ -1,0 +1,164 @@
+---
+import { Image } from "astro:assets"
+import GithubIcon from "@components/GithubIcon.astro"
+import alicante from "@assets/home/b-alicante.webp"
+import trafico from "@assets/home/b-trafico.webp"
+
+const tools = [
+  {
+    name: "alicante-cli",
+    text: "Everything Alicante's town hall publishes: appointments, open calls for public jobs, by-laws, bus times. Here it counts a legal deadline around Christmas. It is also an MCP server.",
+    banner: alicante,
+    bannerAlt: "The wave mosaic of Alicante's Explanada, the tool's banner",
+    command: "alicante plazo --from 2026-12-22 --days 10",
+    before: `
+Cómputo de plazos · Ley 39/2015
+
+  Notificación: 2026-12-22 · martes
+  El plazo empieza a contar el 2026-12-23 (art. 30.3).
+  Se excluyen los sábados y domingos
+    2026-12-26, 2026-12-27, 2027-01-02, 2027-01-03
+  Se excluyen los festivos declarados
+    2026-12-25, 2027-01-01, 2027-01-06 (art. 30.1).
+  `,
+    mark: "El plazo vence el 2027-01-08 · viernes.",
+    after: "",
+    install: "go install github.com/aam9063/alicante-cli/cmd/alicante@latest",
+  },
+  {
+    name: "trafico-cli",
+    text: "Roadworks, incidents, signs and speed cameras from Spain's traffic authority. Save the road you drive and it tells your phone when something changes. Its MCP server is now part of Reforma Digital.",
+    banner: trafico,
+    bannerAlt: "Pixel art of a motorway at night, the tool's banner",
+    command: "trafico incidents --province alicante",
+    before: `
+CARRETERA  PK             TIPO    GRAVEDAD
+A-7        529.8-529.5    obras   desconocida
+AP-7       698.8-698      obras   desconocida
+CV-904     1.5-0          obras   desconocida
+N-340      709.24-709.34  obras   desconocida
+`,
+    mark: "N-332      79.4-87.8      obras   alta       ",
+    after: `
+CV-851     19.36-11.55    obras   alta`,
+    install: "curl -fsSL https://raw.githubusercontent.com/aam9063/trafico-cli/dev/install.sh | sh",
+  },
+  {
+    name: "hipoteca-cli",
+    text: "Mortgage maths with the Bank of Spain's official rates, exact to the cent. It shows its working and stops when a figure is missing. It never gives advice.",
+    command: "hipoteca revision casa --date 2022-06 --pretty",
+    before: `
+CONCEPTO              VALOR
+Índice                euribor-1y
+Mes de referencia     2022-04
+Valor del índice      0,013 %
+TIN anterior          1,25 %
+Diferencial           0,89 %
+TIN nuevo             0,903 %
+Capital pendiente     175023,35 €
+Meses restantes       348
+Cuota anterior        599,85 €
+Cuota nueva           571,85 €
+`,
+    mark: "Diferencia al mes     -28,00 €",
+    after: `
+Diferencia al año     -336,00 €
+
+Elaboración propia con datos del Banco de España`,
+    install: "curl -fsSL https://raw.githubusercontent.com/aam9063/hipoteca-cli/main/install.sh | sh",
+  },
+]
+
+const prompt = (command: string) => `$ ${command}\n`
+---
+
+<section id="tools">
+  <div class="wrap section">
+    <div class="split top">
+      <h2 class="display">Spanish public data, one command away.</h2>
+      <p>Three open source tools in Go. People get plain text, agents get JSON, and every answer names its official source.</p>
+    </div>
+    <div class="split body" data-tools>
+      <div>
+        {tools.map((tool, i) => (
+          <button class="pick display" type="button" aria-pressed={i === 0 ? "true" : "false"} data-pick={tool.name}>{tool.name}</button>
+        ))}
+        {tools.map((tool, i) => <p class="about" data-panel={tool.name} hidden={i !== 0}>{tool.text}</p>)}
+      </div>
+      <div class="output">
+        {tools.map((tool, i) => (
+          <div data-panel={tool.name} hidden={i !== 0}>
+            <div class="terminal" lang="es" tabindex="0" role="region" aria-label={`${tool.name} output`}>
+              {tool.banner && <Image src={tool.banner} alt={tool.bannerAlt} height={132} class="banner" />}
+              <div class="screen"><b>{prompt(tool.command)}</b>{tool.before}<mark>{tool.mark}</mark>{tool.after}</div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="button" data-copy={tool.install}>Copy the install command</button>
+              <a class="link link-strong icon-link" href={`https://github.com/aam9063/${tool.name}`}>
+                <GithubIcon /><span>Source on GitHub</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--blue); }
+  .top { --cols: minmax(0, 7fr) minmax(0, 5fr); --gap: 24px 80px; align-items: end; margin-bottom: 52px; }
+  h2 { font-size: clamp(40px, 5.6cqw, 80px); }
+  .top p { max-width: 31em; }
+  .body { --cols: minmax(0, 3.4fr) minmax(0, 8fr); --gap: 28px 56px; }
+
+  .pick { display: block; width: 100%; padding: 10px 0 8px; text-align: left; line-height: 1; font-size: clamp(34px, 4.2cqw, 60px); color: #3f4daf; cursor: pointer; }
+  .pick:hover, .pick[aria-pressed="true"] { color: var(--ink); }
+  .pick[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 0.14em; }
+  .about { margin-top: 26px; }
+
+  .output { min-width: 0; }
+  .terminal {
+    min-height: clamp(360px, 34.2cqw, 492px);
+    padding: clamp(18px, 2.4cqw, 34px);
+    overflow-x: auto;
+    border-radius: 6px;
+    background: #141b5e;
+    color: #e8edff;
+    font: 400 clamp(12px, 1.05cqw, 15px) / 1.62 "JetBrains Mono", monospace;
+    box-shadow: 0 22px 40px rgb(27 60 144 / 0.24);
+  }
+  .banner { width: auto; height: auto; max-width: min(352px, 100%); max-height: 132px; margin-bottom: 22px; }
+  .screen { white-space: pre; }
+  .screen b { color: var(--canary); font-weight: 500; }
+  .screen mark { background: var(--pink); color: #141b5e; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tools]").forEach((root) => {
+    const picks = root.querySelectorAll<HTMLButtonElement>("[data-pick]")
+    const panels = root.querySelectorAll<HTMLElement>("[data-panel]")
+    picks.forEach((pick) =>
+      pick.addEventListener("click", () => {
+        picks.forEach((other) => other.setAttribute("aria-pressed", String(other === pick)))
+        panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== pick.dataset.pick))
+      })
+    )
+
+    root.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+      const label = button.textContent
+      let timer = 0
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "")
+          button.textContent = "Copied"
+        } catch {
+          button.textContent = "Copy failed, see GitHub"
+        }
+        clearTimeout(timer)
+        timer = window.setTimeout(() => (button.textContent = label), 1800)
+      })
+    })
+  })
+</script>
