@@ -20,7 +20,6 @@ Soy Albert Alarcón, un desarrollador de software especializado en .NET y Angula
 
 - ⚡ **Súper rápido** - Construido con Astro para máximo rendimiento
 - 🎨 **Diseño minimalista** - Interfaz limpia y profesional
-- 🌙 **Modo oscuro/claro** - Tema adaptable
 - 📱 **Totalmente responsive** - Se adapta a cualquier dispositivo
 - 🔍 **Búsqueda integrada** - Encuentra contenido fácilmente
 - 📖 **Soporte MDX** - Componentes interactivos en markdown

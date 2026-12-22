@@ -9,7 +9,8 @@ import CaseStudyLayout from "@layouts/CaseStudyLayout.astro"
 
 // Create the static projects pages
 export async function getStaticPaths() {
-	const projects = await getCollection("projects")
+	// shift-rescue has its own page, ./shift-rescue.astro
+	const projects = await getCollection("projects", ({ slug }) => slug !== "shift-rescue")
 	return projects.map((project) => ({
 		params: { slug: project.slug },
 		props: project,
@@ -28,12 +29,12 @@ const { title, summary, caseStudy } = project.data
   ) : (
     <>
       <TopLayout>
-        <div class="animate">
+        <div>
           <ArticleTopLayout entry={project} />
         </div>
       </TopLayout>
       <BottomLayout>
-        <div class="animate">
+        <div>
           <ArticleBottomLayout entry={project} />
         </div>
       </BottomLayout>

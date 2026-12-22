@@ -1,0 +1,19 @@
+---
+import { SITE, LINKS } from "@consts"
+---
+
+<nav aria-label="Main">
+  <a class="name" href="/">{SITE.TITLE}</a>
+  {LINKS.map((link) => <a class="link" href={link.HREF}>{link.TEXT}</a>)}
+</nav>
+
+<style>
+  nav { display: flex; align-items: baseline; gap: 6px 26px; }
+  a { padding-block: 8px; }
+  .name { margin-right: auto; font-size: 24px; font-weight: 750; }
+
+  @container (max-width: 1000px) {
+    nav { flex-wrap: wrap; }
+    .name { width: 100%; }
+  }
+</style>

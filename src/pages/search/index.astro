@@ -17,12 +17,12 @@ const data = [...posts, ...projects] as CollectionEntry<"blog">[];
 
 <PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION}>
   <TopLayout>
-    <div class="animate page-heading">
+    <div class="page-heading">
       {SEARCH.TITLE}
     </div>
   </TopLayout>
   <BottomLayout>
-    <div class="animate">
+    <div>
       <Search client:load data={data} />
     </div>
   </BottomLayout>
