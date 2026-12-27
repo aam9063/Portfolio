@@ -74,16 +74,13 @@ const prompt = (command: string) => `$ ${command}\n`
 
 <section id="tools">
   <div class="wrap section">
-    <div class="split top">
-      <h2 class="display">Spanish public data, one command away.</h2>
-      <p>Three open source tools in Go. People get plain text, agents get JSON, and every answer names its official source.</p>
-    </div>
     <div class="split body" data-tools>
       <div>
+        <h2 class="display">Spanish public data, one command away.</h2>
+        <p class="intro">Three open source tools in Go. People get plain text, agents get JSON, and every answer names its official source.</p>
         {tools.map((tool, i) => (
           <button class="pick display" type="button" aria-pressed={i === 0 ? "true" : "false"} data-pick={tool.name}>{tool.name}</button>
         ))}
-        {tools.map((tool, i) => <p class="about" data-panel={tool.name} hidden={i !== 0}>{tool.text}</p>)}
       </div>
       <div class="output">
         {tools.map((tool, i) => (
@@ -92,6 +89,7 @@ const prompt = (command: string) => `$ ${command}\n`
               {tool.banner && <Image src={tool.banner} alt={tool.bannerAlt} height={132} class="banner" />}
               <div class="screen"><b>{prompt(tool.command)}</b>{tool.before}<mark>{tool.mark}</mark>{tool.after}</div>
             </div>
+            <p class="about">{tool.text}</p>
             <div class="actions">
               <button class="btn" type="button" data-copy={tool.install}>Copy the install command</button>
               <a class="link link-strong icon-link" href={`https://github.com/aam9063/${tool.name}`}>
@@ -107,15 +105,14 @@ const prompt = (command: string) => `$ ${command}\n`
 
 <style>
   section { background: var(--blue); }
-  .top { --cols: minmax(0, 7fr) minmax(0, 5fr); --gap: 24px 80px; align-items: end; margin-bottom: 52px; }
-  h2 { font-size: clamp(40px, 5.6cqw, 80px); }
-  .top p { max-width: 31em; }
+  h2 { font-size: clamp(30px, 2.8cqw, 40px); letter-spacing: 0.004em; line-height: 1.02; }
+  .intro { max-width: 26em; margin: 16px 0 clamp(24px, 3.4cqw, 48px); }
   .body { --cols: minmax(0, 3.4fr) minmax(0, 8fr); --gap: 28px 56px; }
 
   .pick { display: block; width: 100%; padding: 10px 0 8px; text-align: left; line-height: 1; font-size: clamp(34px, 4.2cqw, 60px); color: #3f4daf; cursor: pointer; }
   .pick:hover, .pick[aria-pressed="true"] { color: var(--ink); }
   .pick[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 0.14em; }
-  .about { margin-top: 26px; }
+  .about { max-width: 40em; margin-top: 26px; }
 
   .output { min-width: 0; }
   .terminal {
@@ -132,7 +129,7 @@ const prompt = (command: string) => `$ ${command}\n`
   .screen { white-space: pre; }
   .screen b { color: var(--canary); font-weight: 500; }
   .screen mark { background: var(--pink); color: #141b5e; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 20px; }
 </style>
 
 <script>

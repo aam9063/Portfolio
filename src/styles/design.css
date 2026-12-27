@@ -64,7 +64,9 @@
 .display {
   font-weight: 750;
   font-stretch: 84%;
-  letter-spacing: -0.02em;
+  /* Anek Latin is already narrow at 84%, so its own spacing stands.
+     Only the largest lines close up, and small ones open a little. */
+  letter-spacing: 0;
   line-height: 0.97;
   text-wrap: balance;
 }
@@ -73,7 +75,6 @@
   font-size: clamp(26px, 2.9cqw, 42px);
   font-weight: 550;
   font-stretch: 90%;
-  letter-spacing: -0.01em;
   line-height: 1.2;
   text-wrap: pretty;
 }

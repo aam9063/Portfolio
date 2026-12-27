@@ -29,6 +29,7 @@
     "swiper": "^14.3.0",
     "tailwind-merge": "^2.2.1",
     "tailwindcss": "^3.4.1",
+    "three": "^0.188.0",
     "typescript": "^5.3.3"
   }
 }

@@ -38,14 +38,6 @@ export const MORE_WORK: HungProject[] = [
   { name: "FirstShift", text: "Agents that take a new hire from application to first shift, for a fictional burger chain.", href: `${GITHUB}/firstshift`, image: firstshift, alt: "FirstShift: the hiring console overview with simulated data", width: "25%", drop: "10px", tilt: "-1.1deg" },
 ]
 
-export const DECISIONS = [
-  { project: "FactuScan", reads: "A photo of the delivery note", decides: "Which sheet of the month it goes on", person: "Checks every field before saving" },
-  { project: "Shift Rescue", reads: "What staff write on WhatsApp", decides: "Who may cover, by role, rest and weekly hours", person: "Approves overtime and partial cover" },
-  { project: "Energy Ops Hub", reads: "Electricity invoices in PDF", decides: "Eleven checks, from duplicates to totals that don't add up", person: "Works through the tickets it opens" },
-  { project: "Radar de Pliegos", reads: "Public works tenders, quoting the page", decides: "Go, no-go or review, against the company's profile", person: "Chooses whether to bid" },
-  { project: "Tri Coach", reads: "My questions, typed or spoken", decides: "Training load, zones and tomorrow's session", person: "Me. I still have to run it" },
-]
-
 export const CONTRIBUTIONS = [
   { name: "Reforma Digital", href: "https://github.com/samuelcorsan/reforma-digital", text: "Live traffic data for agents, merged as an MCP server." },
   { name: "mobile-agent-orchestrator", href: "https://github.com/egdev6/mobile-agent-orchestrator", text: "Eight merged pull requests, including the npm release pipeline." },

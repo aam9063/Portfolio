@@ -1,5 +1,5 @@
-<section id="work" class="wrap split">
-  <h2 class="display">Almost two days of typing now takes a couple of hours.</h2>
+<section id="work" class="wrap">
+  <h2 class="display"><span class="before">Almost two days of typing</span> <span class="after">now takes a couple of hours.</span></h2>
   <div>
     <p>
       I spent years at a hospital courier company where every delivery note was copied into Excel by
@@ -12,9 +12,16 @@
 </section>
 
 <style>
-  section { --cols: minmax(0, 7fr) minmax(0, 5fr); align-items: end; padding-block: clamp(64px, 7.8cqw, 112px); }
-  h2 { font-size: clamp(40px, 6.1cqw, 88px); }
-  div { max-width: 32em; }
+  /* The type shrinks with the job: days fill the line, hours are a remark. */
+  section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 80px; padding-block: clamp(64px, 7.8cqw, 112px); }
+  h2 { display: contents; }
+  .before { grid-column: 1 / -1; font-size: clamp(56px, 8.5cqw, 122px); font-weight: 750; font-stretch: 84%; letter-spacing: -0.012em; line-height: 0.94; }
+  .after { margin-top: 26px; font-size: clamp(26px, 2.5cqw, 36px); font-weight: 750; font-stretch: 84%; letter-spacing: 0.004em; line-height: 1.1; }
+  div { max-width: 32em; margin-top: 30px; }
   p { margin-bottom: 16px; }
   p + a { display: inline-block; margin-top: 6px; }
+
+  @container (max-width: 1000px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

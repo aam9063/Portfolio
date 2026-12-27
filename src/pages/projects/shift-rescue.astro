@@ -119,21 +119,19 @@ const bugs = [
     </div>
   </section>
 
-  <section class="close">
-    <div class="wrap split">
-      <h2 class="display">Is someone in your team still making those calls?</h2>
-      <div>
-        <a class="btn" href="/#contact">Write to me</a>
-        <a class="link link-strong" href="/projects/nan-auto">Next: NaN Auto</a>
-      </div>
-    </div>
+  <section class="wrap close">
+    <a class="next display" href="/projects/nan-auto">Next: NaN Auto</a>
+    <p>
+      It picks which of eleven models answers each request. Built at a hackathon.
+      Questions about Shift Rescue? <a class="link link-strong" href="/#contact">Write to me</a>.
+    </p>
   </section>
 </BaseLayout>
 
 <style>
   header { padding: 26px 0 clamp(56px, 6cqw, 84px); background: var(--pink); }
   .top { --cols: minmax(0, 8fr) minmax(0, 4fr); --gap: 40px 80px; align-items: end; margin-top: clamp(56px, 9cqw, 130px); }
-  h1 { font-size: clamp(50px, 6.65cqw, 96px); line-height: 0.94; }
+  h1 { font-size: clamp(50px, 6.65cqw, 96px); letter-spacing: -0.008em; line-height: 0.94; }
   h2 { font-size: clamp(40px, 5.6cqw, 80px); }
   h3 { margin-bottom: 8px; font-size: 28px; font-weight: 750; line-height: 1.1; }
   .top p { margin-bottom: 16px; }
@@ -166,9 +164,10 @@ const bugs = [
   .numbers .display { max-width: 19em; font-size: clamp(32px, 4.1cqw, 60px); line-height: 1.06; text-wrap: pretty; }
   .numbers p:last-child { max-width: 36em; margin-top: 28px; }
 
-  .close { padding-block: clamp(64px, 6.7cqw, 96px) 16px; background: var(--canary); }
-  .close .split { --cols: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
-  .close div div { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .close { padding-block: clamp(56px, 5.6cqw, 80px); }
+  .next { display: inline-block; font-size: clamp(40px, 4.6cqw, 66px); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.14em; }
+  .next:hover { color: var(--ink-hover); }
+  .close p { max-width: 36em; margin-top: 22px; }
 
   @container (max-width: 1000px) {
     .second { margin-top: 0; }
