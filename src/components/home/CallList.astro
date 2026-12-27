@@ -137,7 +137,7 @@ const sheet =
       if (shade) shade.style.opacity = String(Math.max(0, 1 - p * 1.15))
     }
 
-    // A spring, so grabbing the sheet halfway keeps its speed.
+    // Keeps the speed of a drag and settles without passing the target.
     function run() {
       cancelAnimationFrame(frame)
       let last = performance.now()
@@ -145,7 +145,7 @@ const sheet =
         const dt = Math.min(0.032, (now - last) / 1000) / 4
         last = now
         for (let i = 0; i < 4; i++) {
-          velocity += (-46 * (p - target) - 12.5 * velocity) * dt
+          velocity += (-46 * (p - target) - 14 * velocity) * dt
           p += velocity * dt
         }
         if (p < 0 || p > 1) {
