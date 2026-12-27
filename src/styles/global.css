@@ -67,7 +67,6 @@ article :not(pre) > code {
   font-size: clamp(40px, 5.6cqw, 80px);
   font-weight: 750;
   font-stretch: 84%;
-  letter-spacing: -0.02em;
   line-height: 0.97;
   text-wrap: balance;
   overflow-wrap: break-word;
