@@ -1,0 +1,402 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image, getImage } from "astro:assets"
+import GithubIcon from "@components/GithubIcon.astro"
+import skyline from "@assets/city/skyline.webp"
+import { CITY } from "../../data/city"
+
+const files = import.meta.glob<ImageMetadata>("../../assets/city/*.webp", { eager: true, import: "default" })
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+const projects = await Promise.all(
+  CITY.map(async (project) => {
+    const [, month, day] = project.created.split("-").map(Number)
+    const image = project.media ? files[`../../assets/city/${project.media}.webp`] : undefined
+    return {
+      ...project,
+      month: month - 1,
+      date: `${day} ${MONTHS[month - 1]}`,
+      at: month - 1 + (day - 1) / 31,
+      image,
+      poster: project.video && image ? (await getImage({ src: image, width: Math.min(image.width, 900) })).src : undefined,
+    }
+  })
+)
+const months = MONTHS.map((name, i) => ({ name, items: projects.filter((p) => p.month === i) }))
+const early = projects.filter((p) => p.month < 8).length
+const WORDS = ["None", "One", "Two", "Three", "Four", "Five"]
+const plots = projects.map(({ id, name, at }) => ({ id, name, at }))
+---
+
+<section aria-labelledby="city-title" data-city data-plots={JSON.stringify(plots)}>
+  <div class="stage" data-stage>
+    <canvas data-canvas role="img" aria-label="A city in 3D with one building per project. The same projects are listed below."></canvas>
+    <Image class="skyline" src={skyline} alt="A drawn city with one building per project" widths={[760, 1600]} sizes="100vw" loading="lazy" />
+
+    <div class="wrap sky">
+      <h2 class="display" id="city-title">The city I built in 2026.</h2>
+      <p>
+        {projects.length} projects, {projects.length} buildings. {WORDS[early]} stood by the summer and the other {projects.length - early} went
+        up from late September on.
+        <span data-hint>Press one to go in.</span>
+      </p>
+    </div>
+
+    <p class="tag" data-tag hidden></p>
+
+    <div class="zoom" data-ui hidden>
+      <button type="button" data-zoom="1.4" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      <button type="button" data-zoom="0.714" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+    </div>
+
+    <div class="time" data-ui hidden>
+      <button type="button" data-play>Pause</button>
+      <div>
+        <input type="range" min="0" max="1000" value="0" data-range aria-label="Time of the year" />
+        <ol aria-hidden="true">
+          {months.map((month) => <li class:list={{ quiet: !month.items.length }} style={`flex-grow:${0.7 + 0.5 * month.items.length}`}>{month.name.slice(0, 3)}</li>)}
+        </ol>
+      </div>
+      <output data-count></output>
+    </div>
+
+    <aside data-sheet hidden aria-label="Project">
+      <div class="bar">
+        <button type="button" data-step="-1">Previous</button>
+        <button type="button" data-step="1">Next</button>
+        <button type="button" data-close>Close</button>
+      </div>
+      {projects.map((project) => (
+        <article data-project={project.id} hidden>
+          <h3 class="display" tabindex="-1">{project.name}</h3>
+          <p class="meta">{project.date}, {project.language}</p>
+          <p>{project.text}</p>
+          {project.video && project.image && (
+            <video class:list={{ tall: project.tall }} controls muted loop playsinline preload="none" poster={project.poster} width={project.image.width} height={project.image.height} aria-label={`${project.name} demo`}>
+              <source src={`/video/city/${project.media}.mp4`} type="video/mp4" />
+            </video>
+          )}
+          {!project.video && project.image && <Image src={project.image} alt={`${project.name} screenshot`} widths={[480, 900]} sizes="(min-width: 760px) 400px, 100vw" loading="lazy" />}
+          <p class="go">
+            {project.caseStudy && <a class="btn" href={project.caseStudy}>Read the case study</a>}
+            {project.web && <a class="btn" href={project.web}>Open the site</a>}
+            <a class="link link-strong icon-link" href={`https://github.com/aam9063/${project.repo}`}><GithubIcon /><span>Source on GitHub</span></a>
+          </p>
+        </article>
+      ))}
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <dl>
+      {months.filter((month) => month.items.length).map((month) => (
+        <div>
+          <dt>{month.name}</dt>
+          {month.items.map((project) => (
+            <dd><a href={`https://github.com/aam9063/${project.repo}`} data-visit={project.id}>{project.name}</a></dd>
+          ))}
+        </div>
+      ))}
+    </dl>
+  </div>
+  <noscript><style is:inline>[data-city] [data-canvas], [data-hint] { display: none !important; } [data-city] .skyline { display: block !important; }</style></noscript>
+</section>
+
+<style>
+  /* The blue of the section above carries on as the sky. */
+  [hidden] { display: none !important; }
+
+  .stage { position: relative; height: clamp(620px, 92svh, 900px); overflow: hidden; background: linear-gradient(var(--blue), #dcecff 640px); }
+  canvas, .skyline { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { display: block; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .skyline { display: none; left: auto; width: 68%; object-fit: contain; object-position: 0 60%; }
+  .tag, .zoom, .time, aside { z-index: 1; }
+  .is-flat canvas { display: none; }
+  .is-flat .skyline { display: block; }
+
+  .sky { position: relative; padding-top: clamp(40px, 5cqw, 72px); pointer-events: none; transition: opacity 240ms ease; }
+  h2 { max-width: 5.6em; font-size: clamp(42px, 5.6cqw, 88px); }
+  .sky p { max-width: 17em; margin-top: 18px; font-size: clamp(19px, 1.6cqw, 23px); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+  .is-open .sky { opacity: 0; }
+
+  .tag { position: absolute; top: 0; left: 0; padding: 7px 12px 4px; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 650; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+
+  button { font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+  button:active { transform: scale(0.97); }
+
+  .zoom, .time { --edge: max(clamp(20px, 5.5cqw, 80px), (100cqw - 1440px) / 2 + 80px); position: absolute; right: var(--edge); }
+  .zoom { bottom: 124px; display: grid; gap: 8px; }
+  .zoom button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 4px; background: #fff; }
+  .zoom button:hover { background: var(--canary); }
+  .zoom svg { width: 24px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+
+  .time { left: var(--edge); bottom: 24px; display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; align-items: center; gap: 24px; padding: 12px; border-radius: 4px; background: #fff; }
+  .time button { min-height: 48px; padding: 2px 18px 0; border-radius: 4px; background: var(--ink); color: #fff; }
+  .time button:hover { background: var(--ink-hover); }
+  .time ol { display: flex; font-size: 15px; line-height: 1.1; }
+  .time li { flex: 1 1 0; min-width: 0; }
+  output { padding-right: 8px; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+  input { display: block; width: 100%; height: 28px; appearance: none; background: transparent; cursor: pointer; }
+  input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--u, 0%), #cfe0f8 var(--u, 0%)); }
+  input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--u, 0%), #cfe0f8 var(--u, 0%)); }
+  input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -8px; border: 3px solid var(--ink); border-radius: 50%; background: var(--pink); }
+  input::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid var(--ink); border-radius: 50%; background: var(--pink); }
+
+  aside { position: absolute; inset: 0 0 0 auto; width: min(480px, 46%); padding: 20px 32px 32px; overflow-y: auto; overscroll-behavior: contain; background: #fff; animation: from-right 320ms var(--ease-out); }
+  @keyframes from-right { from { transform: translateX(48px); opacity: 0; } }
+  @keyframes from-below { from { transform: translateY(48px); opacity: 0; } }
+  .bar { display: flex; gap: 8px; position: sticky; top: 0; z-index: 1; }
+  .bar button { min-height: 46px; padding: 2px 15px 0; border-radius: 4px; background: #e4f1ff; }
+  .bar button:hover { background: var(--blue); }
+  .bar [data-close] { margin-left: auto; }
+  h3 { margin-top: 32px; font-size: 48px; overflow-wrap: anywhere; }
+  h3:focus { outline: none; }
+  article p { margin-top: 14px; color: var(--ink); line-height: 1.42; text-wrap: pretty; }
+  article .meta { margin-top: 8px; font-size: 18px; font-weight: 650; }
+  article :is(video, img) { display: block; width: 100%; height: auto; margin-top: 22px; padding: 0; border-radius: 4px; background: #e4f1ff; outline: 1px solid rgb(27 37 144 / 0.18); }
+  article .tall { width: auto; max-width: 100%; max-height: 48svh; }
+  article .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+  article .btn { color: #fff; font-weight: 650; text-decoration: none; }
+  .is-open :is(.time, .zoom) { visibility: hidden; }
+
+  dl { columns: 4; column-gap: 32px; padding-block: clamp(40px, 4cqw, 60px) clamp(56px, 6cqw, 88px); }
+  dl div { break-inside: avoid; margin-bottom: 24px; }
+  dt { font-size: 17px; }
+  dd { font-size: 23px; font-weight: 650; font-stretch: 90%; line-height: 1.2; }
+  dd a { display: inline-block; padding-block: 5px 3px; }
+  dd a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+  @media (max-width: 1100px) {
+    dl { columns: 3; }
+    .quiet { visibility: hidden; }
+  }
+
+  /* On a phone the title and the city share the height, so they never overlap. */
+  @media (max-width: 759px) {
+    .stage { display: flex; flex-direction: column; height: clamp(640px, 100svh, 860px); }
+    .sky { padding-top: 52px; }
+    h2 { max-width: none; }
+    .sky p { max-width: none; margin-top: 12px; }
+    canvas, .skyline { position: relative; order: 1; flex: 1 1 0; min-height: 0; }
+    canvas { margin-bottom: 136px; }
+    .skyline { width: 100%; object-position: 50% 20%; }
+    .zoom { bottom: 148px; }
+    .time { grid-template-columns: 1fr auto; gap: 8px 12px; bottom: 12px; }
+    .time > div { grid-column: 1 / -1; order: -1; }
+    .time button { justify-self: start; }
+    .time li:nth-child(-n + 8) { visibility: hidden; }
+    .time li:first-child { visibility: visible; }
+    aside { inset: auto 0 0; width: 100%; height: 58%; padding: 14px 20px 24px; animation-name: from-below; }
+    h3 { margin-top: 22px; font-size: 38px; }
+    .is-open .sky { display: none; }
+    .is-open canvas { flex: none; height: 42%; margin-bottom: 0; }
+    dl { columns: 2; column-gap: 20px; }
+    dd { font-size: 20px; }
+    dd a { padding-block: 9px 7px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    aside { animation: none; }
+    button, .sky { transition: none; }
+  }
+</style>
+
+<script>
+  import type { City, Plot } from "../../city/city.js"
+
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  const SECONDS = 17
+
+  function setupCity(root: HTMLElement) {
+    const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
+    const all = <T extends HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)]
+    const plots: Plot[] = JSON.parse(root.dataset.plots ?? "[]")
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const phone = matchMedia("(max-width: 759px)")
+    const stage = find("[data-stage]")
+    const canvas = find<HTMLCanvasElement>("[data-canvas]")
+    const range = find<HTMLInputElement>("[data-range]")
+    const play = find("[data-play]")
+    const count = find("[data-count]")
+    const tag = find("[data-tag]")
+    const sheet = find("[data-sheet]")
+
+    // Busy months take more of the timeline.
+    const weight = MONTHS.map((_, i) => 0.7 + 0.5 * plots.filter((p) => Math.floor(p.at) === i).length)
+    const total = weight.reduce((a, b) => a + b)
+    const start = weight.map((_, i) => weight.slice(0, i).reduce((a, b) => a + b, 0) / total)
+    const toDay = (at: number) => {
+      if (at >= 1) return 12
+      let i = 11
+      while (start[i] > at) i--
+      return i + (at - start[i]) / (weight[i] / total)
+    }
+
+    let city: City
+    let u = 0
+    let playing = false
+    let open: string | null = null
+    let hovered: Plot | null = null
+    let opener: HTMLElement | null = null
+
+    function paint() {
+      const day = toDay(u)
+      const built = plots.filter((p) => p.at <= day).length
+      const month = MONTHS[Math.min(11, Math.floor(day))]
+      city.setDay(day)
+      range.value = String(Math.round(u * 1000))
+      range.style.setProperty("--u", `${u * 100}%`)
+      range.setAttribute("aria-valuetext", `${month}, ${built} of ${plots.length} buildings`)
+      count.textContent = u >= 1 ? `${built} buildings` : `${month}, ${built}`
+    }
+    function setPlaying(value: boolean) {
+      playing = value
+      play.textContent = value ? "Pause" : u >= 1 ? "Build it again" : "Carry on"
+    }
+    function finish() {
+      u = 1
+      setPlaying(false)
+      paint()
+    }
+
+    // Leaves room for the title, or for the sheet when it is open.
+    function room() {
+      if (phone.matches) city.offset(0, 0)
+      else if (open) city.offset(-sheet.offsetWidth / 2, 0)
+      else if (innerWidth < 1000) city.offset(0, -56)
+      else city.offset(Math.min(170, innerWidth * 0.1), 10)
+    }
+
+    function show(id: string | null, focus = true) {
+      all<HTMLVideoElement>("video").forEach((video) => video.pause())
+      if (!id) {
+        open = null
+        sheet.hidden = true
+        stage.classList.remove("is-open")
+        city.home()
+        room()
+        if (focus) (opener ?? range).focus({ preventScroll: true })
+        return
+      }
+      if (u < 1) finish()
+      if (!open) {
+        const active = document.activeElement
+        opener = active instanceof HTMLElement && active !== document.body ? active : null
+      }
+      open = id
+      sheet.hidden = false
+      sheet.scrollTop = 0
+      stage.classList.add("is-open")
+      all("[data-project]").forEach((article) => (article.hidden = article.dataset.project !== id))
+      const article = find(`[data-project="${id}"]`)
+      if (focus) article.querySelector("h3")?.focus({ preventScroll: true })
+      if (!still) article.querySelector("video")?.play().catch(() => {})
+      tag.hidden = true
+      city.focus(id)
+      room()
+    }
+    function step(by: number) {
+      const i = plots.findIndex((p) => p.id === open)
+      show(plots[(i + by + plots.length) % plots.length].id, false)
+    }
+
+    async function build() {
+      // The signs are painted on a canvas, so the typeface has to be there first.
+      const font = document.fonts.load('800 60px "Anek Latin"').catch(() => {})
+      const [{ createCity }] = await Promise.all([
+        import("../../city/city.js"),
+        Promise.race([font, new Promise((done) => setTimeout(done, 2500))]),
+      ])
+      city = createCity(canvas, plots, {
+        still,
+        onHover(plot) {
+          hovered = plot
+          tag.hidden = !plot || plot.id === open
+          if (plot) tag.textContent = plot.name
+        },
+        onPick(id) {
+          if (id || open) show(id, Boolean(id))
+        },
+        onFrame(dt) {
+          if (playing) {
+            u = Math.min(1, u + dt / SECONDS)
+            city.swing(0.42 * (1 - u) ** 2)
+            paint()
+            if (u >= 1) finish()
+          }
+          if (hovered && !tag.hidden) {
+            const [x, y] = city.project(hovered)
+            tag.style.transform = `translate(${x}px, ${y + canvas.offsetTop}px) translate(-50%, -100%)`
+          }
+        },
+      })
+      all("[data-ui]").forEach((el) => (el.hidden = false))
+      room()
+
+      if (still) {
+        play.style.visibility = "hidden"
+        finish()
+      } else {
+        paint()
+        // Building starts when the city is on screen, not before.
+        const watch = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return
+            watch.disconnect()
+            if (u === 0 && !open) setPlaying(true)
+          },
+          { threshold: 0.35 }
+        )
+        watch.observe(stage)
+      }
+
+      play.addEventListener("click", () => {
+        if (playing) return setPlaying(false)
+        if (u >= 1) u = 0
+        setPlaying(true)
+      })
+      range.addEventListener("input", () => {
+        u = Number(range.value) / 1000
+        setPlaying(false)
+        paint()
+      })
+      all("[data-zoom]").forEach((button) => button.addEventListener("click", () => city.zoom(Number(button.dataset.zoom))))
+      all("[data-step]").forEach((button) => button.addEventListener("click", () => step(Number(button.dataset.step))))
+      find("[data-close]").addEventListener("click", () => show(null))
+      addEventListener("keydown", (e) => {
+        if (open && e.key === "Escape") show(null)
+      })
+      addEventListener("resize", room)
+      // Without the city these stay as plain links to each repository.
+      all<HTMLAnchorElement>("[data-visit]").forEach((link) =>
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return
+          e.preventDefault()
+          link.focus({ preventScroll: true })
+          show(link.dataset.visit ?? null)
+          opener = link
+          stage.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" })
+        })
+      )
+    }
+
+    // The 3D code only downloads when the section is close.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        build().catch((error) => {
+          console.warn("The 3D city can't be shown here:", error)
+          stage.classList.add("is-flat")
+          find("[data-hint]").textContent = "Your browser can't show it in 3D, but every project is linked below."
+        })
+      },
+      { rootMargin: "800px 0px" }
+    )
+    near.observe(root)
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-city]").forEach(setupCity)
+</script>
